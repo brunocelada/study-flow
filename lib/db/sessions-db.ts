@@ -1,5 +1,5 @@
 import { sql } from '@vercel/postgres';
-import { StudySession } from '@/types/study-session';
+import { StudySession, TaskOption } from '@/types/study-session';
 
 //Fetch all study sessions for a specific student
 export async function getStudySessionsByStudent(student_id: string) 
@@ -48,7 +48,26 @@ export async function getStudySessionById(id: number, student_id: string)
         return rows[0] || null; //return the found session or null if it doesn't exist
     }catch(error){
         console.error('Database Error (getStudySessionById):', error);
-        throw new Error('Failed to fetch  study session.');
+        throw new Error('Failed to fetch study session.');
     }    
 }// end of getStudySessionById
 
+export async function getTasksByStudentId(
+    student_id: string
+): Promise<TaskOption[]>{
+    try{
+        const tasks = await sql<TaskOption>`
+            SELECT
+            id, title
+            FROM
+            academic_tasks
+            WHERE
+            student_id =${student_id}
+        `;
+        return tasks.rows;
+    }catch (error) {
+        console.error("Database Error retreiving tasks:", error)
+        throw new Error("There was a problem retreiving the tasks");
+    };
+    
+}

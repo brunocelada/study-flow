@@ -14,3 +14,8 @@ export interface StudySession {
   status: SessionStatus;
   notes: string | null;
 }  
+
+export interface TaskOption {
+  id: number;
+  title: string;
+}

@@ -1,24 +1,37 @@
 /**
  * StudySessionsPage (/study-sessions)
  *
- * Main route page for viewing and managing a student's study sessions.
+ * Main route page for viewing and managing an authenticated student's study sessions.
  *
  * Responsibilities:
  * - Renders the page header, description, and primary action button to create a new session.
- * - Wraps `StudySessionList` in a React `<Suspense>` boundary to display a loading fallback
- *   while session data is fetched from the database.
- * - Currently uses a temporary `studentId` until authentication is integrated.
+ * - Uses `AuthenticatedSessionList` inside a React `<Suspense>` boundary to verify the active
+ *   user session at request time (`connection()` + `auth()`), redirecting unauthenticated
+ *   users to `/login`.
+ * - Passes the authenticated user's `student_id` to `StudySessionList` to fetch and display
+ *   their personalized study sessions from the database.
  */
-
 
 import Link from 'next/link';
 import { Suspense } from 'react';
+import { redirect } from 'next/navigation';
+import { connection } from 'next/server';
+import { auth } from '@/auth';
 import { StudySessionList } from '@/components/study-sessions/SessionList';
 
-export default function StudySessionsPage() {
-  // TODO: Replace hardcoded studentId with real auth session later
-  const student_id = "usr_01a9b8c7";
+async function AuthenticatedSessionList() {
+  await connection();
+  const session = await auth();
+  const student_id = session?.user?.id;
 
+  if (!student_id) {
+    redirect('/login');
+  }
+
+  return <StudySessionList student_id={student_id} />;
+}
+
+export default function StudySessionsPage() {
   return (
     <main className="page-container py-8">
       <div className="flex items-center justify-between mb-6">
@@ -40,7 +53,7 @@ export default function StudySessionsPage() {
       </div>
 
       <Suspense fallback={<p className="text-muted">Loading study sessions...</p>}>
-        <StudySessionList student_id={student_id} />
+        <AuthenticatedSessionList />
       </Suspense>
     </main>
   );
