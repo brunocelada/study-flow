@@ -11,48 +11,12 @@
  */
 
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { StudySessionDetails } from "@/components/study-sessions/SessionDetails";
+import { SessionDetailsLoader } from '@/components/study-sessions/SessionDetailsLoader';
+
 
 interface StudySessionDetailsPageProps {
   params: Promise<{ id: string }>;
-}
-
-async function SuspendedSessionContent({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = await params;
-  const session_id = Number(id);
-
-  if (isNaN(session_id) || session_id <= 0) {
-    notFound();
-  }
-
-  const student_id = "usr_01a9b8c7";
-
-  return (
-    <>
-      <div className="flex items-center gap-3 mb-6">
-        <Link
-          href={`/study-sessions/${session_id}/edit`}
-          className="bg-primary hover:bg-primary-hover text-white font-medium px-4 py-2 rounded-lg text-sm transition-colors"
-        >
-          Update Session
-        </Link>
-        <Link
-          href={`/study-sessions/${session_id}/delete`}
-          className="bg-error-light hover:bg-error hover:text-white text-error font-medium px-4 py-2 rounded-lg text-sm transition-colors"
-        >
-          Delete Session
-        </Link>
-      </div>
-
-      <StudySessionDetails session_id={session_id} student_id={student_id} />
-    </>
-  );
 }
 
 export default function StudySessionDetailsPage({
@@ -70,7 +34,7 @@ export default function StudySessionDetailsPage({
       </div>
 
       <Suspense fallback={<p className="text-muted">Loading session details...</p>}>
-        <SuspendedSessionContent params={params} />
+        <SessionDetailsLoader params={params} />
       </Suspense>
     </main>
   );

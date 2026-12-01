@@ -71,3 +71,23 @@ export async function getTasksByStudentId(
     };
     
 }
+
+// Verify that a specific task belongs to the authenticated student
+export async function verifyTaskOwnership(
+  task_id: number,
+  student_id: string
+): Promise<boolean> {
+  try {
+    const { rows } = await sql`
+      SELECT id
+      FROM academic_tasks
+      WHERE id = ${task_id}
+        AND student_id = ${student_id}
+      LIMIT 1;
+    `;
+    return rows.length > 0;
+  } catch (error) {
+    console.error("Database Error (verifyTaskOwnership):", error);
+    throw new Error("Failed to verify task ownership.");
+  }
+}

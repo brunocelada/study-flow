@@ -6,7 +6,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { validateStudySessionForm } from '@/types/validations/study-session';
 import { StudySessionActionState } from '@/types/error/study-session'
-
+import { verifyTaskOwnership } from './sessions-db';
 
 export async function createStudySession(
     prevState: StudySessionActionState,
@@ -18,7 +18,6 @@ export async function createStudySession(
         return { message: 'You must be logged in to create a study session.'};
     }
 
-   
     const validateFields = validateStudySessionForm(formData);
     if (!validateFields.success) {
         return {
@@ -29,6 +28,18 @@ export async function createStudySession(
     
     const { title, start_time, end_time, task_id, status, notes } = validateFields.data;
     try{
+        if (task_id !== null) {
+            const ownsTask = await verifyTaskOwnership(task_id, studentId);
+            if (!ownsTask) {
+                return {
+                errors: {
+                    task_id: ["Selected task does not belong to your account."],
+                },
+                message: "Please select a valid task.",
+                };
+            }
+        }
+
         await sql`
             INSERT INTO study_sessions(
             student_id,
@@ -82,6 +93,19 @@ export async function updateStudySession(
 
         const { task_id, title, start_time, end_time, status, notes} = validateFields.data;
         try{
+
+            if (task_id !== null) {
+                const ownsTask = await verifyTaskOwnership(task_id, studentId);
+                if (!ownsTask) {
+                    return {
+                        errors: {
+                            task_id: ["Selected task does not belong to your account."],
+                        },
+                        message: "Please select a valid task.",
+                    };
+                }
+            }
+            
             const result = await sql`
             UPDATE study_sessions
             SET

@@ -1,32 +1,42 @@
 import { NextResponse } from "next/server";
 import { getStudySessionById } from "@/lib/db/sessions-db";
+import { auth } from "@/auth";
+
 
 export async function GET(
     request: Request,
     { params }: { params: Promise<{ id: string }>}
 ) {
+    const authSession = await auth();
+    const studentId = authSession?.user?.id;
+
+    if(!studentId){
+        return NextResponse.json(
+            {error: "Unauthorized"},
+            {status: 401}
+        );
+    }
     try{
         const { id } = await params;
-        const session_id = Number(id);
+        const sessionId = Number(id);
         //Guard against non-numeric IDs like /api/study-session/abc
-        if (isNaN(session_id) || session_id <= 0){
+        if (isNaN(sessionId) || sessionId <= 0){
             return NextResponse.json(
                 { error: 'Invalid session ID'},
                 { status: 400}
             );
         }
-        //simulates a session, delete when authentication is ready
-        const student_id = "usr_01a9b8c7";
-        const session = await getStudySessionById(session_id, student_id);
         
-        if (!session){
+        const studySession = await getStudySessionById(sessionId, studentId);
+        
+        if (!studySession){
             return NextResponse.json(
                 { error: 'StudySession not found'},
                 { status: 404 }
             )
         }
         
-        return NextResponse.json(session, { status: 200});
+        return NextResponse.json(studySession, { status: 200});
     }catch(error){
         console.error('GET /api/study-sessions/[id] error:', error);
         return NextResponse.json(

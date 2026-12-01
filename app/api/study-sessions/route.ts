@@ -1,12 +1,22 @@
 import { NextResponse, connection } from "next/server";
 import { getStudySessionsByStudent } from "@/lib/db/sessions-db";
+import { auth } from "@/auth";
+
 
 export async function GET() {
     await connection();
-    try{
-        //replace this hardcores student id with real auth session later
-        const student_id = "usr_01a9b8c7";
-        const sessions = await getStudySessionsByStudent(student_id);
+    const session = await auth();
+    const studentId = session?.user?.id;
+
+    if (!studentId) {
+        return NextResponse.json(
+            {error: "Unauthorized" },
+            {status: 401}
+        );
+    }
+
+    try{        
+        const sessions = await getStudySessionsByStudent(studentId);
         return NextResponse.json(sessions, { status: 200});
     }catch(error){
         console.error('GET /api/study-sessions error:', error);
