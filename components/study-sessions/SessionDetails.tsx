@@ -52,6 +52,7 @@ export async function StudySessionDetails({ session_id, student_id }: StudySessi
                     </h1>
                     <p>
                         {formatSessionDate(session.start_time)}
+                        {' '}
                         {formatSessionTimeRange(session.start_time, session.end_time)}
                     </p>
                 </div>
