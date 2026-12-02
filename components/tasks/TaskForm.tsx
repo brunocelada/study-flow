@@ -252,7 +252,7 @@ export default function TaskForm({ mode, task }: TaskFormProps) {
                 onChange={(event) => updateField("status", event.target.value as TaskStatus)}
               >
                 <option value="pending">Pending</option>
-                <option value="in_progress">In Progress</option>
+                <option value="in progress">In Progress</option>
                 <option value="completed">Completed</option>
               </Select>
             </div>

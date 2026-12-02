@@ -1,5 +1,5 @@
 import { sql } from "@/lib/db/client";
-import type { Task, TaskInput, TaskPriority, TaskStatus } from "@/types/task";
+import type { Task, TaskInput, TaskPriority, TaskStatus, TaskUpdate } from "@/types/task";
 
 type TaskRow = {
   id: number;
@@ -14,11 +14,17 @@ type TaskRow = {
 };
 
 function mapTask(row: TaskRow): Task {
+  const normalizedPriority = row.priority?.toLowerCase();
+
   const priority: TaskPriority =
-    row.priority === "low" || row.priority === "high" ? row.priority : "medium";
+    normalizedPriority === "low" || normalizedPriority === "high" ? normalizedPriority : "medium";
+
+  const normalizedStatus = row.status?.toLowerCase().replaceAll("_", " ");
 
   const status: TaskStatus =
-    row.status === "in_progress" || row.status === "completed" ? row.status : "pending";
+    normalizedStatus === "in progress" || normalizedStatus === "completed"
+      ? normalizedStatus
+      : "pending";
 
   return {
     id: row.id,
@@ -56,7 +62,7 @@ export async function getTasksByStudentId(studentId: string): Promise<Task[]> {
   return rows.map(mapTask);
 }
 
-export async function getTaskById(id: number): Promise<Task | null> {
+export async function getTaskById(id: number, studentId: string): Promise<Task | null> {
   const rows = (await sql`
     SELECT
       id,
@@ -70,7 +76,8 @@ export async function getTaskById(id: number): Promise<Task | null> {
       status
     FROM academic_tasks
     WHERE id = ${id}
-    LIMIT 1
+  AND student_id = ${studentId}
+LIMIT 1
   `) as TaskRow[];
 
   return rows[0] ? mapTask(rows[0]) : null;
@@ -111,4 +118,69 @@ export async function createTask(task: TaskInput, studentId: string): Promise<Ta
   `) as TaskRow[];
 
   return mapTask(rows[0]);
+}
+
+export async function updateTask(
+  id: number,
+  studentId: string,
+  updates: TaskUpdate,
+): Promise<Task | null> {
+  const rows = (await sql`
+    UPDATE academic_tasks
+    SET
+      title = CASE
+        WHEN ${updates.title !== undefined} THEN ${updates.title ?? null}
+        ELSE title
+      END,
+      course_name = CASE
+        WHEN ${updates.course !== undefined} THEN ${updates.course}
+        ELSE course_name
+      END,
+      description = CASE
+        WHEN ${updates.description !== undefined} THEN ${updates.description}
+        ELSE description
+      END,
+      due_date = CASE
+        WHEN ${updates.dueDate !== undefined} THEN ${updates.dueDate}
+        ELSE due_date
+      END,
+      estimated_duration = CASE
+        WHEN ${updates.estimatedDuration !== undefined} THEN ${updates.estimatedDuration}
+        ELSE estimated_duration
+      END,
+      priority = CASE
+        WHEN ${updates.priority !== undefined} THEN ${updates.priority}
+        ELSE priority
+      END,
+      status = CASE
+        WHEN ${updates.status !== undefined} THEN ${updates.status}
+        ELSE status
+      END,
+      updated_at = CURRENT_TIMESTAMP
+    WHERE id = ${id}
+      AND student_id = ${studentId}
+    RETURNING
+      id,
+      student_id,
+      title,
+      course_name,
+      description,
+      due_date,
+      estimated_duration,
+      priority,
+      status
+  `) as TaskRow[];
+
+  return rows[0] ? mapTask(rows[0]) : null;
+}
+
+export async function deleteTask(id: number, studentId: string): Promise<boolean> {
+  const rows = (await sql`
+    DELETE FROM academic_tasks
+    WHERE id = ${id}
+      AND student_id = ${studentId}
+    RETURNING id
+  `) as { id: number }[];
+
+  return rows.length > 0;
 }

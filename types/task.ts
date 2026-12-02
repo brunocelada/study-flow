@@ -1,4 +1,4 @@
-export type TaskStatus = "pending" | "in_progress" | "completed";
+export type TaskStatus = "pending" | "in progress" | "completed";
 
 export type TaskPriority = "low" | "medium" | "high";
 
@@ -25,3 +25,5 @@ export interface TaskInput {
   priority: TaskPriority;
   status: TaskStatus;
 }
+
+export type TaskUpdate = Partial<TaskInput>;

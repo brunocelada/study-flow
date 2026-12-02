@@ -22,13 +22,13 @@ const priorityVariants: Record<TaskPriority, "default" | "warning" | "danger"> =
 
 const statusVariants: Record<TaskStatus, "default" | "primary" | "success"> = {
   pending: "default",
-  in_progress: "primary",
+  "in progress": "primary",
   completed: "success",
 };
 
 const statusLabels: Record<TaskStatus, string> = {
   pending: "Pending",
-  in_progress: "In Progress",
+  "in progress": "In Progress",
   completed: "Completed",
 };
 
