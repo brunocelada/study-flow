@@ -1,3 +1,15 @@
+/**
+ * DeleteSessionButton
+ *
+ * Client Component that triggers the deletion of a study session after user confirmation.
+ *
+ * Responsibilities:
+ * - Prompts the user with a confirmation dialog before performing a destructive action.
+ * - Invokes the `deleteStudySession` Server Action inside a React transition (`useTransition`).
+ * - Disables the button and displays a pending state while the deletion is in progress.
+ * - Renders inline error feedback if the deletion fails or is unauthorized.
+ */
+
 "use client";
 
 import { useState, useTransition } from "react";
