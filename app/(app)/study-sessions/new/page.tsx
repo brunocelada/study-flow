@@ -10,10 +10,25 @@
  * - Redirect the user to the session list or newly created session after successful submission.
  */
 
+import Link from 'next/link';
+import { NewSessionFormLoader } from '@/components/study-sessions/NewSessionFormLoader';
+import { Suspense } from 'react';
+
 export default function NewStudySessionPage() {
   return (
-    <main>
-      <h1>New Study Session</h1>
+    <main className="page-container py-8 max-w-3xl mx-auto">
+      <div className="mb-6">
+        <h1 className="text-2xl font-semibold text-foreground mb-1">New Session</h1>
+        <Link
+          href="/study-sessions"
+          className="text-sm font-medium text-muted hover:text-primary transition-colors"
+        >
+          &larr; Return to study sessions
+        </Link>
+      </div>
+      <Suspense fallback={<p className="text-sm text-muted">Loading...</p>}>
+        <NewSessionFormLoader />
+      </Suspense>
     </main>
   );
 }
