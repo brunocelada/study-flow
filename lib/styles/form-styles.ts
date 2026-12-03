@@ -20,4 +20,8 @@ export const formStyles = {
     "bg-primary hover:bg-primary-hover disabled:opacity-60 disabled:cursor-not-allowed text-white font-medium px-4 py-2 rounded-lg text-sm transition-colors",
   secondaryButton:
     "bg-surface-secondary hover:bg-border text-foreground font-medium px-4 py-2 rounded-lg text-sm transition-colors",
+   // Auth-specific helpers
+  authPage: "min-h-screen flex items-center justify-center bg-background px-4 py-12",
+  authContainer: "w-full max-w-md space-y-6",
+  authLink: "font-medium text-primary hover:text-primary-hover transition-colors",  
 } as const;
