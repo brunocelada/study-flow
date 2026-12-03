@@ -18,7 +18,7 @@ export default function RegisterPage() {
   );
 
   return (
-    <div className={formStyles.authPage}>
+    <main className={formStyles.authPage}>
       <div className={formStyles.authContainer}>
         <div className="text-center space-y-1">
           <h1 className="text-2xl font-bold tracking-tight text-foreground">
@@ -81,6 +81,6 @@ export default function RegisterPage() {
           </p>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
