@@ -12,7 +12,7 @@ export default function Home() {
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <Link href="/" className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 font-bold text-white">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-800 font-bold text-white">
               S
             </div>
             <span className="text-xl font-semibold text-slate-900">
@@ -30,7 +30,7 @@ export default function Home() {
 
             <Link
               href="/register"
-              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+              className="rounded-lg bg-blue-800 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-900"
             >
               Create account
             </Link>
@@ -41,7 +41,7 @@ export default function Home() {
       <section className="flex flex-1 items-center">
         <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
           <div className="flex flex-col justify-center">
-            <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-blue-600">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-blue-800">
               Study smarter
             </p>
 
@@ -57,7 +57,7 @@ export default function Home() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/register"
-                className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+                className="inline-flex items-center justify-center rounded-lg bg-blue-800 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-900"
               >
                 Get started
               </Link>

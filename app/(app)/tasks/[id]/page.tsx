@@ -74,7 +74,7 @@ function TaskDetails({ id }: { id: string }) {
 
           <Link
             href="/tasks"
-            className="mt-5 inline-block text-sm font-medium text-blue-600 hover:text-blue-700"
+            className="mt-5 inline-block text-sm font-medium text-blue-800 hover:text-blue-900"
           >
             ← Back to Tasks
           </Link>
@@ -86,7 +86,7 @@ function TaskDetails({ id }: { id: string }) {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
       <div className="mb-8">
-        <Link href="/tasks" className="text-sm font-medium text-blue-600 hover:text-blue-700">
+        <Link href="/tasks" className="text-sm font-medium text-blue-800 hover:text-blue-900">
           ← Back to Tasks
         </Link>
 

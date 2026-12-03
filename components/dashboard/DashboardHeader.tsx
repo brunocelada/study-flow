@@ -20,7 +20,7 @@ export default function DashboardHeader({
 
       <Link
         href="/tasks/new"
-        className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+        className="inline-flex items-center justify-center rounded-lg bg-blue-800 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-900"
       >
         {actionLabel}
       </Link>
