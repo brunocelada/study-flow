@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
+
+import { auth } from "@/auth";
 import { createTask, getTasksByStudentId } from "@/lib/db/tasks";
 import { taskInputSchema } from "@/lib/validations/task";
-import { auth } from "@/auth";
 import { revalidatePath } from "next/cache";
 
 export async function GET() {
@@ -14,6 +15,7 @@ export async function GET() {
 
   try {
     const tasks = await getTasksByStudentId(studentId);
+
     return NextResponse.json(tasks);
   } catch (error) {
     console.error("Failed to fetch tasks:", error);

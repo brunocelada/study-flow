@@ -4,19 +4,23 @@
  * Shared layout wrapper for all authenticated application routes inside `(app)`.
  *
  * Responsibilities:
- * - Wraps `AuthenticatedShell` in a `<Suspense>` boundary so request-time authentication
- *   (`connection()` + `auth()`) streams cleanly without blocking static prerendering.
- * - Redirects unauthenticated users to `/login` and renders the persistent `UserMenu`.
+ * - Verify the authenticated user session.
+ * - Redirect unauthenticated users to `/login`.
+ * - Render the persistent authenticated navigation.
+ * - Render the user menu and authenticated page content.
  */
 
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
+
 import { auth } from "@/auth";
+import DashboardNav from "@/components/dashboard/DashboardNav";
 import UserMenu from "@/components/layout/UserMenu";
 
 async function AuthenticatedShell({ children }: { children: React.ReactNode }) {
   await connection();
+
   const session = await auth();
 
   if (!session?.user) {
@@ -24,10 +28,17 @@ async function AuthenticatedShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <>
-      <UserMenu />
-      {children}
-    </>
+    <div className="flex min-h-screen bg-slate-50">
+      <DashboardNav />
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex justify-end border-b border-slate-200 bg-white px-4 py-3 sm:px-6">
+          <UserMenu />
+        </div>
+
+        <div className="flex-1">{children}</div>
+      </div>
+    </div>
   );
 }
 

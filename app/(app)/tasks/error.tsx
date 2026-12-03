@@ -40,8 +40,8 @@ export default function TasksError({ error, retry }: TasksErrorProps) {
         </h1>
 
         <p className="mt-3 text-sm leading-6 text-red-700">
-          We couldn´t load your tasks due to an unexpected error. Please try again. If the problem
-          persists, contact support.
+          We couldn&apos;t load your tasks due to an unexpected error. Please try again. If the
+          problem persists, contact support.
         </p>
 
         {errorDigest && (
