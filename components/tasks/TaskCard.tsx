@@ -80,7 +80,7 @@ export default function TaskCard({
           {/* TITLE */}
           <Link
             href={`/tasks/${task.id}`}
-            className={`text-lg font-semibold text-slate-900 hover:text-blue-600 ${
+            className={`text-lg font-semibold text-slate-900 hover:text-blue-800 ${
               isCompleted ? "line-through text-slate-500" : ""
             }`}
           >
