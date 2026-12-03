@@ -46,6 +46,8 @@ export default function RegisterPage() {
                 type="password"
                 autoComplete="new-password"
                 className={formStyles.input}
+                minLength={8}
+                maxLength={72}
                 required
               />
             </div>
