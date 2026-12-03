@@ -1,19 +1,60 @@
-/*
- * DASHBOARD PAGE (/dashboard)
- *
- * - Provide an overview of the user's study activity.
- * - Display upcoming tasks and their completion status.
- * - Display upcoming study sessions.
- * - Show recent user activity and relevant progress indicators.
- * - Retrieve and display information associated with the authenticated user.
- * - Provide quick navigation to create tasks and study sessions.
- * - Organize information into clear and reusable dashboard components.
- */
+import { redirect } from "next/navigation";
 
-export default function DashboardPage() {
+import { auth } from "@/auth";
+import DashboardHeader from "@/components/dashboard/DashboardHeader";
+import OverviewCards, {
+  type OverviewStat,
+} from "@/components/dashboard/OverviewCards";
+import { getTasksByStudentId } from "@/lib/db/tasks";
+import { getStudySessionsByStudent } from "@/lib/db/sessions-db";
+
+export const metadata = {
+  title: "Dashboard | StudyFlow",
+  description: "Overview of your StudyFlow activity.",
+};
+
+export default async function DashboardPage() {
+  const session = await auth();
+  const studentId = session?.user?.id;
+
+  if (!studentId) {
+    redirect("/login");
+  }
+
+  const [tasks, studySessions] = await Promise.all([
+    getTasksByStudentId(studentId),
+    getStudySessionsByStudent(studentId),
+  ]);
+
+  const openTasks = tasks.filter((task) => task.status !== "completed").length;
+  const completedTasks = tasks.filter(
+    (task) => task.status === "completed",
+  ).length;
+
+  const overviewStats: OverviewStat[] = [
+    {
+      label: "Open tasks",
+      value: String(openTasks),
+      helper: `${tasks.length} total tasks`,
+    },
+    {
+      label: "Completed tasks",
+      value: String(completedTasks),
+      helper: "Tasks marked as completed",
+    },
+    {
+      label: "Study sessions",
+      value: String(studySessions.length),
+      helper: "Total study sessions",
+    },
+  ];
+
   return (
-    <main>
-      <h1>Dashboard</h1>
+    <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="flex flex-col gap-6">
+        <DashboardHeader />
+        <OverviewCards stats={overviewStats} />
+      </div>
     </main>
   );
 }
