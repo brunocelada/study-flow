@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+
+import { auth } from "@/auth";
 import { deleteTask, getTaskById, updateTask } from "@/lib/db/tasks";
 import { taskUpdateSchema } from "@/lib/validations/task";
 
@@ -6,23 +8,37 @@ interface RouteContext {
   params: Promise<{ id: string }>;
 }
 
-export async function GET(_request: Request, { params }: RouteContext) {
-  const { id } = await params;
+async function getAuthenticatedStudentId() {
+  const session = await auth();
+  return session?.user?.id ?? null;
+}
 
+function parseTaskId(id: string): number | null {
   if (!/^\d+$/.test(id)) {
-    return NextResponse.json({ error: "Invalid task ID." }, { status: 400 });
+    return null;
   }
 
   const taskId = Number(id);
 
   if (!Number.isSafeInteger(taskId) || taskId <= 0) {
-    return NextResponse.json({ error: "Invalid task ID." }, { status: 400 });
+    return null;
   }
 
-  const studentId = process.env.STUDYFLOW_DEFAULT_STUDENT_ID;
+  return taskId;
+}
+
+export async function GET(_request: Request, { params }: RouteContext) {
+  const studentId = await getAuthenticatedStudentId();
 
   if (!studentId) {
-    return NextResponse.json({ error: "Student ID is not configured." }, { status: 500 });
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  }
+
+  const { id } = await params;
+  const taskId = parseTaskId(id);
+
+  if (!taskId) {
+    return NextResponse.json({ error: "Invalid task ID." }, { status: 400 });
   }
 
   try {
@@ -36,27 +52,25 @@ export async function GET(_request: Request, { params }: RouteContext) {
   } catch (error) {
     console.error("Failed to fetch task:", error);
 
-    return NextResponse.json({ error: "Unable to retrieve task." }, { status: 500 });
+    return NextResponse.json(
+      { error: "Unable to retrieve task." },
+      { status: 500 },
+    );
   }
 }
 
 export async function PATCH(request: Request, { params }: RouteContext) {
-  const { id } = await params;
-
-  if (!/^\d+$/.test(id)) {
-    return NextResponse.json({ error: "Invalid task ID." }, { status: 400 });
-  }
-
-  const taskId = Number(id);
-
-  if (!Number.isSafeInteger(taskId) || taskId <= 0) {
-    return NextResponse.json({ error: "Invalid task ID." }, { status: 400 });
-  }
-
-  const studentId = process.env.STUDYFLOW_DEFAULT_STUDENT_ID;
+  const studentId = await getAuthenticatedStudentId();
 
   if (!studentId) {
-    return NextResponse.json({ error: "Student ID is not configured." }, { status: 500 });
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  }
+
+  const { id } = await params;
+  const taskId = parseTaskId(id);
+
+  if (!taskId) {
+    return NextResponse.json({ error: "Invalid task ID." }, { status: 400 });
   }
 
   let body: unknown;
@@ -64,7 +78,10 @@ export async function PATCH(request: Request, { params }: RouteContext) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
+    return NextResponse.json(
+      { error: "Invalid request body." },
+      { status: 400 },
+    );
   }
 
   const validation = taskUpdateSchema.safeParse(body);
@@ -72,7 +89,8 @@ export async function PATCH(request: Request, { params }: RouteContext) {
   if (!validation.success) {
     return NextResponse.json(
       {
-        error: validation.error.issues[0]?.message ?? "Invalid task data.",
+        error:
+          validation.error.issues[0]?.message ?? "Invalid task data.",
       },
       { status: 400 },
     );
@@ -89,27 +107,25 @@ export async function PATCH(request: Request, { params }: RouteContext) {
   } catch (error) {
     console.error("Failed to update task:", error);
 
-    return NextResponse.json({ error: "Unable to update task." }, { status: 500 });
+    return NextResponse.json(
+      { error: "Unable to update task." },
+      { status: 500 },
+    );
   }
 }
 
 export async function DELETE(_request: Request, { params }: RouteContext) {
-  const { id } = await params;
-
-  if (!/^\d+$/.test(id)) {
-    return NextResponse.json({ error: "Invalid task ID." }, { status: 400 });
-  }
-
-  const taskId = Number(id);
-
-  if (!Number.isSafeInteger(taskId) || taskId <= 0) {
-    return NextResponse.json({ error: "Invalid task ID." }, { status: 400 });
-  }
-
-  const studentId = process.env.STUDYFLOW_DEFAULT_STUDENT_ID;
+  const studentId = await getAuthenticatedStudentId();
 
   if (!studentId) {
-    return NextResponse.json({ error: "Student ID is not configured." }, { status: 500 });
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  }
+
+  const { id } = await params;
+  const taskId = parseTaskId(id);
+
+  if (!taskId) {
+    return NextResponse.json({ error: "Invalid task ID." }, { status: 400 });
   }
 
   try {
@@ -123,6 +139,9 @@ export async function DELETE(_request: Request, { params }: RouteContext) {
   } catch (error) {
     console.error("Failed to delete task:", error);
 
-    return NextResponse.json({ error: "Unable to delete task." }, { status: 500 });
+    return NextResponse.json(
+      { error: "Unable to delete task." },
+      { status: 500 },
+    );
   }
 }
