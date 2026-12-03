@@ -10,10 +10,16 @@ import {
   getUserByEmail,
 } from "@/lib/db/users";
 
-const registrationSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(8).max(72),
-});
+const registrationSchema = z
+  .object({
+    email: z.string().email(),
+    password: z.string().min(8).max(72),
+    confirmPassword: z.string().min(8).max(72),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match.",
+    path: ["confirmPassword"],
+  });
 
 const loginSchema = z.object({
   email: z.string().email(),
@@ -35,9 +41,20 @@ export async function registerAction(
   const parsedData = registrationSchema.safeParse({
     email: formData.get("email"),
     password: formData.get("password"),
+    confirmPassword: formData.get("confirmPassword"),
   });
 
   if (!parsedData.success) {
+    const passwordMismatch = parsedData.error.issues.find(
+      (issue) => issue.path[0] === "confirmPassword" && issue.code === "custom",
+    );
+
+    if (passwordMismatch) {
+      return {
+        error: "Passwords do not match.",
+      };
+    }
+
     return {
       error: "Please enter a valid email address and password.",
     };
