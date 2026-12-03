@@ -1,8 +1,4 @@
-export type SessionStatus = 
-  | 'scheduled'
-  | 'in-progress'
-  | 'completed'
-  | 'cancelled';
+export type SessionStatus = "scheduled" | "in-progress" | "completed" | "cancelled";
 
 export interface StudySession {
   id: number;
@@ -13,7 +9,7 @@ export interface StudySession {
   end_time: Date;
   status: SessionStatus;
   notes: string | null;
-}  
+}
 
 export interface TaskOption {
   id: number;

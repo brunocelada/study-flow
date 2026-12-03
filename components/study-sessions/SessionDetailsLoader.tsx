@@ -18,16 +18,12 @@ import { connection } from "next/server";
 import { auth } from "@/auth";
 import { DeleteSessionButton } from "@/components/study-sessions/DeleteSessionButton";
 
-export async function SessionDetailsLoader({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export async function SessionDetailsLoader({ params }: { params: Promise<{ id: string }> }) {
   await connection();
   const authSession = await auth();
   const studentId = authSession?.user?.id;
 
-  if(!studentId){
+  if (!studentId) {
     redirect("/login");
   }
 

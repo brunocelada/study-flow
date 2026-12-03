@@ -1,12 +1,15 @@
 import { NextResponse } from "next/server";
 import { createTask, getTasksByStudentId } from "@/lib/db/tasks";
 import { taskInputSchema } from "@/lib/validations/task";
+import { auth } from "@/auth";
+import { revalidatePath } from "next/cache";
 
 export async function GET() {
-  const studentId = process.env.STUDYFLOW_DEFAULT_STUDENT_ID;
+  const session = await auth();
+  const studentId = session?.user?.id;
 
   if (!studentId) {
-    return NextResponse.json({ error: "Student ID is not configured." }, { status: 500 });
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
 
   try {
@@ -20,10 +23,11 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const studentId = process.env.STUDYFLOW_DEFAULT_STUDENT_ID;
+  const session = await auth();
+  const studentId = session?.user?.id;
 
   if (!studentId) {
-    return NextResponse.json({ error: "Student ID is not configured." }, { status: 500 });
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
 
   let body: unknown;
@@ -47,7 +51,7 @@ export async function POST(request: Request) {
 
   try {
     const task = await createTask(validation.data, studentId);
-
+    revalidatePath("/tasks");
     return NextResponse.json(task, { status: 201 });
   } catch (error) {
     console.error("Failed to create task:", error);

@@ -10,12 +10,12 @@
  *   formatted date/time range, optional notes, and a link to each session's detail page.
  * - Throws an error to trigger the nearest error boundary if the database fetch fails.
  */
-import Link from 'next/link';
-import { connection } from 'next/server';
-import { getStudySessionsByStudent } from '@/lib/db/sessions-db';
-import { StudySession } from '@/types/study-session';
-import { statusStyles } from '@/lib/styles/session-status';
-import { formatSessionDate, formatSessionTimeRange } from '@/lib/dates';
+import Link from "next/link";
+import { connection } from "next/server";
+import { getStudySessionsByStudent } from "@/lib/db/sessions-db";
+import { StudySession } from "@/types/study-session";
+import { statusStyles } from "@/lib/styles/session-status";
+import { formatSessionDate, formatSessionTimeRange } from "@/lib/dates";
 
 interface StudySessionListProps {
   student_id: string;
@@ -28,8 +28,8 @@ export async function StudySessionList({ student_id }: StudySessionListProps) {
   try {
     sessions = await getStudySessionsByStudent(student_id);
   } catch (error) {
-    console.error('Failed to retrieve sessions for this student', error);
-    throw new Error('No study sessions found for this student.');
+    console.error("Failed to retrieve sessions for this student", error);
+    throw new Error("No study sessions found for this student.");
   }
 
   // Empty State
@@ -57,9 +57,7 @@ export async function StudySessionList({ student_id }: StudySessionListProps) {
           className="block bg-surface border border-border hover:border-primary rounded-xl p-5 card-shadow card-shadow-hover"
         >
           <div className="flex items-start justify-between gap-3">
-            <h2 className="text-lg font-semibold text-foreground">
-              {session.title}
-            </h2>
+            <h2 className="text-lg font-semibold text-foreground">{session.title}</h2>
             <span
               className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${
                 statusStyles[session.status]
@@ -70,10 +68,9 @@ export async function StudySessionList({ student_id }: StudySessionListProps) {
           </div>
 
           <p className="mt-2 text-sm text-muted">
-            {formatSessionDate(session.start_time)} •{' '}
+            {formatSessionDate(session.start_time)} •{" "}
             {formatSessionTimeRange(session.start_time, session.end_time)}
           </p>
-
 
           {session.notes && (
             <p className="mt-3 line-clamp-2 text-sm text-muted border-t border-border pt-3">

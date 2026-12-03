@@ -9,25 +9,24 @@
  * - Fetches the authenticated student's tasks from `academic_tasks` and passes them to `SessionForm`.
  */
 
-
-import { redirect } from 'next/navigation';
-import { connection } from 'next/server';
-import SessionForm from '@/components/study-sessions/SessionForm';
+import { redirect } from "next/navigation";
+import { connection } from "next/server";
+import SessionForm from "@/components/study-sessions/SessionForm";
 import { auth } from "@/auth";
-import { getTasksByStudentId } from '@/lib/db/sessions-db';
+import { getTasksByStudentId } from "@/lib/db/sessions-db";
 
-export async function NewSessionFormLoader(){
-    await connection();
-    const session = await auth();
-    const studentId = session?.user?.id;
+export async function NewSessionFormLoader() {
+  await connection();
+  const session = await auth();
+  const studentId = session?.user?.id;
 
-    if (!studentId){
-        redirect('/login');
-    }
+  if (!studentId) {
+    redirect("/login");
+  }
 
-    //Fetch the tasks for this student
-    const tasks = await getTasksByStudentId(studentId);
+  //Fetch the tasks for this student
+  const tasks = await getTasksByStudentId(studentId);
 
-    //Pass tasks into SessionForm
-    return <SessionForm tasks={tasks} />
+  //Pass tasks into SessionForm
+  return <SessionForm tasks={tasks} />;
 }

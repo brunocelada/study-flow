@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { deleteTask, getTaskById, updateTask } from "@/lib/db/tasks";
 import { taskUpdateSchema } from "@/lib/validations/task";
+import { auth } from "@/auth";
+import { revalidatePath } from "next/cache";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -19,10 +21,11 @@ export async function GET(_request: Request, { params }: RouteContext) {
     return NextResponse.json({ error: "Invalid task ID." }, { status: 400 });
   }
 
-  const studentId = process.env.STUDYFLOW_DEFAULT_STUDENT_ID;
+  const session = await auth();
+  const studentId = session?.user?.id;
 
   if (!studentId) {
-    return NextResponse.json({ error: "Student ID is not configured." }, { status: 500 });
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
 
   try {
@@ -53,10 +56,11 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     return NextResponse.json({ error: "Invalid task ID." }, { status: 400 });
   }
 
-  const studentId = process.env.STUDYFLOW_DEFAULT_STUDENT_ID;
+  const session = await auth();
+  const studentId = session?.user?.id;
 
   if (!studentId) {
-    return NextResponse.json({ error: "Student ID is not configured." }, { status: 500 });
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
 
   let body: unknown;
@@ -84,7 +88,7 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     if (!task) {
       return NextResponse.json({ error: "Task not found." }, { status: 404 });
     }
-
+    revalidatePath("/tasks");
     return NextResponse.json(task);
   } catch (error) {
     console.error("Failed to update task:", error);
@@ -106,10 +110,11 @@ export async function DELETE(_request: Request, { params }: RouteContext) {
     return NextResponse.json({ error: "Invalid task ID." }, { status: 400 });
   }
 
-  const studentId = process.env.STUDYFLOW_DEFAULT_STUDENT_ID;
+  const session = await auth();
+  const studentId = session?.user?.id;
 
   if (!studentId) {
-    return NextResponse.json({ error: "Student ID is not configured." }, { status: 500 });
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
 
   try {
@@ -118,7 +123,7 @@ export async function DELETE(_request: Request, { params }: RouteContext) {
     if (!deleted) {
       return NextResponse.json({ error: "Task not found." }, { status: 404 });
     }
-
+    revalidatePath("/tasks");
     return NextResponse.json({ message: "Task deleted successfully." });
   } catch (error) {
     console.error("Failed to delete task:", error);

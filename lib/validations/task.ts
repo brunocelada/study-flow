@@ -11,11 +11,28 @@ const dateOnlySchema = z
 
 export const taskInputSchema = z
   .object({
-    title: z.string().trim().min(1, "A title is required.").max(150),
-    course: z.string().trim().nullable(),
-    description: z.string().trim().nullable(),
+    title: z
+      .string()
+      .trim()
+      .min(1, "A title is required.")
+      .max(150, "Title cannot exceed 150 characters."),
+    course: z
+      .string()
+      .trim()
+      .transform((value) => value || null)
+      .nullable(),
+    description: z
+      .string()
+      .trim()
+      .transform((value) => value || null)
+      .nullable(),
     dueDate: dateOnlySchema.nullable(),
-    estimatedDuration: z.number().int().positive().nullable(),
+    estimatedDuration: z
+      .number()
+      .int()
+      .min(1, "Estimated duration must be a positive number of minutes.")
+      .max(2147483647, "Estimated duration exceeds the maximum supported value.")
+      .nullable(),
     priority: z.enum(["low", "medium", "high"]),
     status: z.enum(["pending", "in progress", "completed"]),
   })

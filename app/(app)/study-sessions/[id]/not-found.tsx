@@ -24,8 +24,8 @@ export default function NotFound() {
 
         {/* Description */}
         <p className="text-sm text-muted leading-relaxed mb-8">
-          The page or study session you&apos;re looking for may have been moved,
-          deleted, or you may not have permission to view it.
+          The page or study session you&apos;re looking for may have been moved, deleted, or you may
+          not have permission to view it.
         </p>
 
         {/* Actions */}
@@ -48,4 +48,3 @@ export default function NotFound() {
     </main>
   );
 }
-

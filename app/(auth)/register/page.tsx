@@ -3,18 +3,12 @@
 import Link from "next/link";
 import { useActionState } from "react";
 
-import {
-  registerAction,
-  type RegisterState,
-} from "@/app/(auth)/actions";
+import { registerAction, type RegisterState } from "@/app/(auth)/actions";
 
 const initialState: RegisterState = {};
 
 export default function RegisterPage() {
-  const [state, formAction, isPending] = useActionState(
-    registerAction,
-    initialState,
-  );
+  const [state, formAction, isPending] = useActionState(registerAction, initialState);
 
   return (
     <main>
@@ -23,13 +17,7 @@ export default function RegisterPage() {
       <form action={formAction}>
         <div>
           <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-          />
+          <input id="email" name="email" type="email" autoComplete="email" required />
         </div>
 
         <div>

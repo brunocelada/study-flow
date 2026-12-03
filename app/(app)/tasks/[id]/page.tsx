@@ -1,86 +1,61 @@
-"use client";
-
-import { useEffect, useState } from "react";
+import type { Metadata } from "next";
+import { notFound, redirect } from "next/navigation";
+import { auth } from "@/auth";
+import { getTaskById } from "@/lib/db/tasks";
 import Link from "next/link";
-import { useParams } from "next/navigation";
 import TaskForm from "@/components/tasks/TaskForm";
 import type { Task } from "@/types/task";
+import { connection } from "next/server";
 
-export default function TaskDetailsPage() {
-  const { id } = useParams<{ id: string }>();
+export const metadata: Metadata = {
+  title: "Edit Task",
+  description: "View and update your academic task details.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
-  return <TaskDetails key={id} id={id} />;
+interface TaskDetailsPageProps {
+  params: Promise<{ id: string }>;
 }
 
-function TaskDetails({ id }: { id: string }) {
-  const [task, setTask] = useState<Task | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState("");
+export default async function TaskDetailsPage({ params }: TaskDetailsPageProps) {
+  // AUTHENTICATION
+  await connection();
 
-  useEffect(() => {
-    const controller = new AbortController();
+  const session = await auth();
+  const studentId = session?.user?.id;
 
-    async function loadTask() {
-      try {
-        const response = await fetch(`/api/tasks/${encodeURIComponent(id)}`, {
-          cache: "no-store",
-          signal: controller.signal,
-        });
-
-        if (response.status === 404) {
-          throw new Error("Task not found.");
-        }
-
-        if (!response.ok) {
-          throw new Error("Unable to load task.");
-        }
-
-        const data: Task = await response.json();
-        setTask(data);
-      } catch (err) {
-        if (err instanceof Error && err.name === "AbortError") {
-          return;
-        }
-
-        setError(err instanceof Error ? err.message : "Something went wrong.");
-      } finally {
-        if (!controller.signal.aborted) {
-          setIsLoading(false);
-        }
-      }
-    }
-
-    void loadTask();
-
-    return () => controller.abort();
-  }, [id]);
-
-  if (isLoading) {
-    return (
-      <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
-        <div className="h-8 w-48 animate-pulse rounded bg-slate-200" />
-        <div className="mt-8 h-96 animate-pulse rounded-xl bg-white" />
-      </main>
-    );
+  if (!studentId) {
+    redirect("/login");
   }
 
-  if (error || !task) {
-    return (
-      <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
-        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-6">
-          <h1 className="text-xl font-semibold text-red-700">{error || "Task not found"}</h1>
+  // VALIDATE TASK ID
+  const { id } = await params;
 
-          <p className="mt-2 text-sm text-red-600">The requested task could not be loaded.</p>
+  if (!/^\d+$/.test(id)) {
+    notFound();
+  }
 
-          <Link
-            href="/tasks"
-            className="mt-5 inline-block text-sm font-medium text-blue-600 hover:text-blue-700"
-          >
-            ← Back to Tasks
-          </Link>
-        </div>
-      </main>
-    );
+  const taskId = Number(id);
+
+  if (!Number.isSafeInteger(taskId) || taskId <= 0) {
+    notFound();
+  }
+
+  // FETCH TASK
+  let task: Task | null;
+
+  try {
+    task = await getTaskById(taskId, studentId);
+  } catch (error) {
+    console.error("Failed to load task details:", error);
+    throw error;
+  }
+
+  if (!task) {
+    notFound();
   }
 
   return (

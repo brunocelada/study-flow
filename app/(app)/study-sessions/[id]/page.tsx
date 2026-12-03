@@ -12,16 +12,13 @@
 
 import Link from "next/link";
 import { Suspense } from "react";
-import { SessionDetailsLoader } from '@/components/study-sessions/SessionDetailsLoader';
-
+import { SessionDetailsLoader } from "@/components/study-sessions/SessionDetailsLoader";
 
 interface StudySessionDetailsPageProps {
   params: Promise<{ id: string }>;
 }
 
-export default function StudySessionDetailsPage({
-  params,
-}: StudySessionDetailsPageProps) {
+export default function StudySessionDetailsPage({ params }: StudySessionDetailsPageProps) {
   return (
     <main className="page-container py-8">
       <div className="mb-6">

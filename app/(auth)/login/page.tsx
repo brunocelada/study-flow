@@ -3,18 +3,12 @@
 import Link from "next/link";
 import { useActionState } from "react";
 
-import {
-  loginAction,
-  type LoginState,
-} from "@/app/(auth)/actions";
+import { loginAction, type LoginState } from "@/app/(auth)/actions";
 
 const initialState: LoginState = {};
 
 export default function LoginPage() {
-  const [state, formAction, isPending] = useActionState(
-    loginAction,
-    initialState,
-  );
+  const [state, formAction, isPending] = useActionState(loginAction, initialState);
 
   return (
     <main>
@@ -23,13 +17,7 @@ export default function LoginPage() {
       <form action={formAction}>
         <div>
           <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-          />
+          <input id="email" name="email" type="email" autoComplete="email" required />
         </div>
 
         <div>

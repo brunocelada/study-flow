@@ -5,10 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { signIn, signOut } from "@/auth";
-import {
-  createUserWithPassword,
-  getUserByEmail,
-} from "@/lib/db/users";
+import { createUserWithPassword, getUserByEmail } from "@/lib/db/users";
 
 const registrationSchema = z.object({
   email: z.string().email(),
