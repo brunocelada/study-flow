@@ -16,6 +16,7 @@ import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { connection } from "next/server";
 import { auth } from "@/auth";
+import { DeleteSessionButton } from "@/components/study-sessions/DeleteSessionButton";
 
 export async function SessionDetailsLoader({
   params,
@@ -33,25 +34,20 @@ export async function SessionDetailsLoader({
   const { id } = await params;
   const sessionId = Number(id);
 
-  if (!Number.isInteger(sessionId) || sessionId <= 0) {
+  if (!Number.isSafeInteger(sessionId) || sessionId <= 0) {
     notFound();
   }
 
   return (
     <>
-      <div className="flex items-center gap-3 mb-6">
+      <div className="flex items-start gap-3 mb-6">
         <Link
           href={`/study-sessions/${sessionId}/edit`}
           className="bg-primary hover:bg-primary-hover text-white font-medium px-4 py-2 rounded-lg text-sm transition-colors"
         >
           Update Session
         </Link>
-        <Link
-          href={`/study-sessions/${sessionId}/delete`}
-          className="bg-error-light hover:bg-error hover:text-white text-error font-medium px-4 py-2 rounded-lg text-sm transition-colors"
-        >
-          Delete Session
-        </Link>
+        <DeleteSessionButton session_id={sessionId} />
       </div>
 
       <StudySessionDetails session_id={sessionId} student_id={studentId} />

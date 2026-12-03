@@ -177,6 +177,7 @@ export default function SessionForm({ session, tasks = [] }: SessionFormProps) {
             <div className="pt-6 border-t border-border flex items-center justify-end gap-3">
                 <Link
                     href={session ? `/study-sessions/${session.id}` : "/study-sessions"}
+                    prefetch={false}
                     className={formStyles.secondaryButton}
                 >
                     Cancel
