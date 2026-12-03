@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 
 import { auth } from "@/auth";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
@@ -15,6 +16,8 @@ export const metadata = {
 };
 
 async function DashboardOverview() {
+  await connection();
+
   const session = await auth();
   const studentId = session?.user?.id;
 
