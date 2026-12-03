@@ -1,7 +1,9 @@
-import DashboardHeader from "@/components/DashboardHeader";
-import OverviewCards, { type OverviewStat } from "@/components/OverviewCards";
+import DashboardHeader from "@/components/dashboard/DashboardHeader";
+import OverviewCards, { type OverviewStat } from "@/components/dashboard/OverviewCards";
   
-const overviewStats: OverviewStat = [
+const overviewStats: OverviewStat[] = [
+  // HERE THIS OVERVIEW NEEDS TO BE DINAMICALLY GENERATED,
+  // CANT BE HARDCODED. FIX IT LATER.
     {
       label: "Tasks due today",
       value: "4",
