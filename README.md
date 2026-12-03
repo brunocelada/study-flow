@@ -413,6 +413,16 @@ Production deployments require the application's environment variables to be con
 
 Do not expose production credentials or secrets in the repository.
 
+## Known Issues and Opportunities
+
+The current version focuses on the core StudyFlow MVP. The following areas are opportunities for future improvement:
+
+- Add task filtering and sorting options to help students organize larger workloads.
+- Expand the dashboard with richer upcoming task and study-session information.
+- Add automated test coverage for core authentication, task, study-session, and ownership workflows.
+- Continue accessibility and responsive-design validation across additional devices and viewport sizes.
+- Continue refining the Study Sessions interface and visual consistency as the product evolves.
+
 ## Project Status
 
 The current version represents the StudyFlow MVP developed for the WDD430 Team Project.
