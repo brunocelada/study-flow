@@ -16,9 +16,7 @@ export default function DashboardNav() {
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 font-bold text-white">
               S
             </div>
-            <span className="text-lg font-semibold tracking-tight text-slate-900">
-              StudyFlow
-            </span>
+            <span className="text-lg font-semibold tracking-tight text-slate-900">StudyFlow</span>
           </div>
 
           <nav aria-label="Main Navigation" className="space-y-1">
