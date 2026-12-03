@@ -1,9 +1,10 @@
-export type TaskStatus = "pending" | "in_progress" | "completed";
+export type TaskStatus = "pending" | "in progress" | "completed";
 
 export type TaskPriority = "low" | "medium" | "high";
 
 export interface Task {
-  id: string | number;
+  id: number;
+  studentId: string;
   title: string;
   course: string | null;
   description: string | null;
@@ -24,3 +25,5 @@ export interface TaskInput {
   priority: TaskPriority;
   status: TaskStatus;
 }
+
+export type TaskUpdate = Partial<TaskInput>;

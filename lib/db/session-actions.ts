@@ -67,7 +67,7 @@ export async function createStudySession(
         };
     }    
     
-    revalidatePath('/study-sessions');
+    revalidatePath('/study-sessions', 'layout');
     redirect('/study-sessions');
     
 }
@@ -133,14 +133,19 @@ export async function updateStudySession(
             };
         };
 
-        revalidatePath('/study-sessions');
-        revalidatePath(`/study-sessions/${id}`);
+        revalidatePath('/study-sessions', 'layout');
         redirect('/study-sessions');
     }
 
 export async function deleteStudySession(id:number){
+    
+    if (!Number.isSafeInteger(id) || id <= 0) {
+        return { message: 'Invalid study session ID.' };
+    }
+   
     const session= await auth();
     const studentId = session?.user?.id;
+
     if(!studentId) {
         return {
             message: 'You must be logged in to delete this session.',
@@ -169,6 +174,7 @@ export async function deleteStudySession(id:number){
             };
 
         };
+
     revalidatePath('/study-sessions');
     redirect('/study-sessions');    
 }
