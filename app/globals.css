@@ -17,7 +17,7 @@
 
   /* Text */
   --color-foreground: #0f172a;
-  --color-muted: #64748b;
+  --color-muted: #334155;
 
   /* Borders */
   --color-border: #e2e8f0;
@@ -26,10 +26,10 @@
   --color-success: #16a34a;
   --color-success-light: #f0fdf4;
 
-  --color-error: #dc2626;
+  --color-error: #991b1b;
   --color-error-light: #fef2f2;
 
-  --color-warning: #d97706;
+  --color-warning: #78350f;
   --color-warning-light: #fffbeb;
 
   /* Typography */
