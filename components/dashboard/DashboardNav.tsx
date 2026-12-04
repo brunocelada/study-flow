@@ -17,7 +17,7 @@ export default function DashboardNav() {
       <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white p-6 md:flex md:flex-col md:justify-between">
         <div className="space-y-6">
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 font-bold text-white">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-800 font-bold text-white">
               S
             </div>
             <span className="text-lg font-semibold tracking-tight text-slate-900">StudyFlow</span>
@@ -49,7 +49,7 @@ export default function DashboardNav() {
 
       <header className="flex items-center justify-between border-b border-slate-200 bg-white p-4 md:hidden">
         <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-blue-600 text-sm font-bold text-white">
+          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-blue-800 text-sm font-bold text-white">
             S
           </div>
           <span className="font-semibold text-slate-900">StudyFlow</span>

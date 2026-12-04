@@ -20,7 +20,7 @@ interface EditStudySessionPageProps {
 
 export default function EditStudySessionPage({ params }: EditStudySessionPageProps) {
   return (
-    <main className="page-container py-8 max-w-3xl mx-auto">
+    <main className="mx-auto w-full max-w-3xl px-4 py-8">
       <div className="mb-6">
         <Link
           href="/study-sessions"

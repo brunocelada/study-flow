@@ -16,7 +16,7 @@ export default function NewTaskPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
       <header className="mb-8">
-        <Link href="/tasks" className="text-sm font-medium text-blue-600 hover:text-blue-700">
+        <Link href="/tasks" className="text-sm font-medium text-blue-800 hover:text-blue-900">
           ← Back to Tasks
         </Link>
 

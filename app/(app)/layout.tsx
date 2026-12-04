@@ -28,7 +28,7 @@ async function AuthenticatedShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex min-h-screen flex-col bg-slate-50 md:flex-row">
       <DashboardNav />
 
       <div className="flex min-w-0 flex-1 flex-col">
