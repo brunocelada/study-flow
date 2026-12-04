@@ -54,6 +54,7 @@ export async function POST(request: Request) {
   try {
     const task = await createTask(validation.data, studentId);
     revalidatePath("/tasks");
+    revalidatePath("/dashboard");
     return NextResponse.json(task, { status: 201 });
   } catch (error) {
     console.error("Failed to create task:", error);

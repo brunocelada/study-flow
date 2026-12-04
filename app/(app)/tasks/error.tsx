@@ -5,10 +5,10 @@ import Link from "next/link";
 
 interface TasksErrorProps {
   error: unknown;
-  retry: () => void;
+  reset: () => void;
 }
 
-export default function TasksError({ error, retry }: TasksErrorProps) {
+export default function TasksError({ error, reset }: TasksErrorProps) {
   useEffect(() => {
     console.error("Tasks route error:", error);
   }, [error]);
@@ -53,7 +53,7 @@ export default function TasksError({ error, retry }: TasksErrorProps) {
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           <button
             type="button"
-            onClick={retry}
+            onClick={reset}
             className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
             Try Again

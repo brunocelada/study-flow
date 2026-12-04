@@ -97,6 +97,8 @@ export async function PATCH(request: Request, { params }: RouteContext) {
       return NextResponse.json({ error: "Task not found." }, { status: 404 });
     }
     revalidatePath("/tasks");
+    revalidatePath("/dashboard");
+    revalidatePath(`/tasks/${taskId}`);
     return NextResponse.json(task);
   } catch (error) {
     console.error("Failed to update task:", error);
@@ -126,6 +128,8 @@ export async function DELETE(_request: Request, { params }: RouteContext) {
       return NextResponse.json({ error: "Task not found." }, { status: 404 });
     }
     revalidatePath("/tasks");
+    revalidatePath("/dashboard");
+    revalidatePath(`/tasks/${taskId}`);
     return NextResponse.json({ message: "Task deleted successfully." });
   } catch (error) {
     console.error("Failed to delete task:", error);
