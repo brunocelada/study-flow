@@ -22,7 +22,7 @@ export default function NewTaskPage() {
 
         <h1 className="mt-5 text-3xl font-bold tracking-tight text-slate-900">Create New Task</h1>
 
-        <p className="mt-2 text-slate-500">
+        <p className="mt-2 text-slate-700">
           Add a new assignment or academic activity to your workload.
         </p>
       </header>

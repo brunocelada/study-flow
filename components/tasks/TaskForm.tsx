@@ -166,7 +166,7 @@ export default function TaskForm({ mode, task }: TaskFormProps) {
             role="alert"
             aria-live="assertive"
             aria-atomic="true"
-            className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-600"
+            className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800"
           >
             {error}
           </p>
@@ -175,7 +175,7 @@ export default function TaskForm({ mode, task }: TaskFormProps) {
         {/* TITLE */}
         <div>
           <label htmlFor="title" className={labelClass}>
-            Title <span className="text-red-600">*</span>
+            Title <span className="text-red-800">*</span>
           </label>
 
           <Input
@@ -192,7 +192,7 @@ export default function TaskForm({ mode, task }: TaskFormProps) {
           />
 
           {fieldErrors.title && (
-            <p id="title-error" className="mt-1 text-sm text-red-600">
+            <p id="title-error" className="mt-1 text-sm text-red-800">
               {fieldErrors.title}
             </p>
           )}
@@ -266,7 +266,7 @@ export default function TaskForm({ mode, task }: TaskFormProps) {
             />
 
             {fieldErrors.estimatedDuration && (
-              <p id="duration-error" className="mt-1 text-sm text-red-600">
+              <p id="duration-error" className="mt-1 text-sm text-red-800">
                 {fieldErrors.estimatedDuration}
               </p>
             )}

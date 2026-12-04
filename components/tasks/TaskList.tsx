@@ -108,7 +108,7 @@ export default function TaskList({ initialTasks }: TaskListProps) {
       {actionError && !taskToDelete && (
         <p
           role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-600"
+          className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800"
         >
           {actionError}
         </p>
@@ -119,7 +119,7 @@ export default function TaskList({ initialTasks }: TaskListProps) {
         <Card className="border-dashed px-6 py-12 text-center">
           <h2 className="text-lg font-semibold text-slate-900">No tasks yet</h2>
 
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-slate-700">
             Create your first task to start organizing your academic work.
           </p>
 
@@ -130,7 +130,7 @@ export default function TaskList({ initialTasks }: TaskListProps) {
       ) : (
         <>
           {/* TASK COUNT */}
-          <p className="text-sm text-slate-500" aria-live="polite">
+          <p className="text-sm text-slate-700" aria-live="polite">
             {tasks.length} {tasks.length === 1 ? "task" : "tasks"}
           </p>
 

@@ -67,7 +67,7 @@ export default async function TaskDetailsPage({ params }: TaskDetailsPageProps) 
 
         <h1 className="mt-5 text-3xl font-bold tracking-tight text-slate-900">Task Details</h1>
 
-        <p className="mt-2 text-slate-500">View and update your task information.</p>
+        <p className="mt-2 text-slate-700">View and update your task information.</p>
       </div>
 
       <TaskForm mode="edit" task={task} />

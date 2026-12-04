@@ -85,8 +85,8 @@ export default function TaskCard({
           <Link
             href={`/tasks/${task.id}`}
             className={`text-lg font-semibold text-slate-900 hover:text-blue-800
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2
-               ${isCompleted ? "line-through text-slate-500" : ""}`}
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2
+               ${isCompleted ? "line-through text-slate-700" : ""}`}
           >
             {task.title}
           </Link>
@@ -95,16 +95,16 @@ export default function TaskCard({
           {task.course && <p className="mt-1 text-sm font-medium text-slate-600">{task.course}</p>}
 
           {/* DESCRIPTION */}
-          {task.description && <p className="mt-2 text-sm text-slate-500">{task.description}</p>}
+          {task.description && <p className="mt-2 text-sm text-slate-700">{task.description}</p>}
 
           {/* DUE DATE AND DURATION */}
-          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-500">
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-700">
             {task.dueDate && (
               <span>
                 Due:{" "}
                 <time
                   dateTime={task.dueDate}
-                  className={isOverdue ? "font-medium text-red-600" : ""}
+                  className={isOverdue ? "font-medium text-red-800" : ""}
                 >
                   {formatDate(task.dueDate)}
                 </time>

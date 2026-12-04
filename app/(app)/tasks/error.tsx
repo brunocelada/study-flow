@@ -29,7 +29,7 @@ export default function TasksError({ error, reset }: TasksErrorProps) {
         className="w-full rounded-xl border border-red-200 bg-red-50 p-8"
       >
         <div
-          className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-100 text-xl font-bold text-red-600"
+          className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-100 text-xl font-bold text-red-800"
           aria-hidden="true"
         >
           !
@@ -39,13 +39,13 @@ export default function TasksError({ error, reset }: TasksErrorProps) {
           Something went wrong
         </h1>
 
-        <p className="mt-3 text-sm leading-6 text-red-700">
+        <p className="mt-3 text-sm leading-6 text-red-900">
           We couldn&apos;t load your tasks due to an unexpected error. Please try again. If the
           problem persists, contact support.
         </p>
 
         {errorDigest && (
-          <p className="mt-4 text-xs text-red-600">
+          <p className="mt-4 text-xs text-red-800">
             Reference: <code>{errorDigest}</code>
           </p>
         )}
@@ -54,14 +54,14 @@ export default function TasksError({ error, reset }: TasksErrorProps) {
           <button
             type="button"
             onClick={reset}
-            className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="rounded-lg bg-blue-800 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2"
           >
             Try Again
           </button>
 
           <Link
             href="/tasks"
-            className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2"
           >
             Back to Tasks
           </Link>
