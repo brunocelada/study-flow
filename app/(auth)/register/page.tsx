@@ -4,26 +4,18 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { formStyles } from "@/lib/styles/form-styles";
 
-import {
-  registerAction,
-  type RegisterState,
-} from "@/app/(auth)/actions";
+import { registerAction, type RegisterState } from "@/app/(auth)/actions";
 
 const initialState: RegisterState = {};
 
 export default function RegisterPage() {
-  const [state, formAction, isPending] = useActionState(
-    registerAction,
-    initialState,
-  );
+  const [state, formAction, isPending] = useActionState(registerAction, initialState);
 
   return (
     <main className={formStyles.authPage}>
       <div className={formStyles.authContainer}>
         <div className="text-center space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
-            Create account
-          </h1>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">Create account</h1>
 
           <form action={formAction}>
             <div>
@@ -64,18 +56,18 @@ export default function RegisterPage() {
                 required
               />
             </div>
-          
 
-          <div className={formStyles.error}>
-            {state.error && <p role="alert">{state.error}</p>}
-          </div>
-          <button type="submit" disabled={isPending} className={formStyles.primaryButton}>
-            {isPending ? "Creating account..." : "Create account"}
-          </button>
-        </form>
+            <div className={formStyles.error}>
+              {state.error && <p role="alert">{state.error}</p>}
+            </div>
+            <button type="submit" disabled={isPending} className={formStyles.primaryButton}>
+              {isPending ? "Creating account..." : "Create account"}
+            </button>
+          </form>
 
           <p>
-            Already have an account? <Link href="/login" className={formStyles.secondaryButton}>
+            Already have an account?{" "}
+            <Link href="/login" className={formStyles.secondaryButton}>
               Sign in
             </Link>
           </p>

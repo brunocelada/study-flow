@@ -67,7 +67,11 @@ export default function TaskCard({
         {/* TASK INFORMATION */}
         <div className="min-w-0 flex-1">
           {/* PRIORITY AND STATUS */}
-          <div className="mb-3 flex flex-wrap items-center gap-2">
+          <div
+            className="mb-3 flex flex-wrap items-center gap-2"
+            role="group"
+            aria-label={`Priority and status for ${task.title}`}
+          >
             <Badge variant={priorityVariants[task.priority]}>
               {task.priority.charAt(0).toUpperCase() + task.priority.slice(1)} priority
             </Badge>
@@ -80,9 +84,9 @@ export default function TaskCard({
           {/* TITLE */}
           <Link
             href={`/tasks/${task.id}`}
-            className={`text-lg font-semibold text-slate-900 hover:text-blue-800 ${
-              isCompleted ? "line-through text-slate-500" : ""
-            }`}
+            className={`text-lg font-semibold text-slate-900 hover:text-blue-800
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2
+               ${isCompleted ? "line-through text-slate-700" : ""}`}
           >
             {task.title}
           </Link>
@@ -91,30 +95,42 @@ export default function TaskCard({
           {task.course && <p className="mt-1 text-sm font-medium text-slate-600">{task.course}</p>}
 
           {/* DESCRIPTION */}
-          {task.description && <p className="mt-2 text-sm text-slate-500">{task.description}</p>}
+          {task.description && <p className="mt-2 text-sm text-slate-700">{task.description}</p>}
 
           {/* DUE DATE AND DURATION */}
-          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-500">
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-700">
             {task.dueDate && (
               <span>
                 Due:{" "}
-                <span className={isOverdue ? "font-medium text-red-600" : ""}>
+                <time
+                  dateTime={task.dueDate}
+                  className={isOverdue ? "font-medium text-red-800" : ""}
+                >
                   {formatDate(task.dueDate)}
-                </span>
+                </time>
               </span>
             )}
 
-            {task.estimatedDuration !== null && <span>{task.estimatedDuration} min</span>}
+            {task.estimatedDuration !== null && (
+              <span aria-label={`Estimated duration: ${task.estimatedDuration} minutes`}>
+                {task.estimatedDuration} min
+              </span>
+            )}
           </div>
         </div>
 
         {/* ACTIONS */}
-        <div className="flex shrink-0 items-center gap-2">
+        <div
+          className="flex shrink-0 items-center gap-2"
+          role="group"
+          aria-label={`Actions for ${task.title}`}
+        >
           <Button
             variant="secondary"
             size="sm"
             disabled={disabled}
             onClick={() => onStatusChange(task.id, nextStatus)}
+            aria-label={`${isCompleted ? "Reopen" : "Complete"} task: ${task.title}`}
           >
             {isCompleted ? "Reopen" : "Complete"}
           </Button>
@@ -124,7 +140,7 @@ export default function TaskCard({
             size="sm"
             disabled={disabled}
             onClick={() => onDelete(task.id)}
-            aria-label={`Delete ${task.title}`}
+            aria-label={`Delete task: ${task.title}`}
           >
             Delete
           </Button>

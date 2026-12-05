@@ -4,9 +4,7 @@ import { connection } from "next/server";
 
 import { auth } from "@/auth";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
-import OverviewCards, {
-  type OverviewStat,
-} from "@/components/dashboard/OverviewCards";
+import OverviewCards, { type OverviewStat } from "@/components/dashboard/OverviewCards";
 import { getTasksByStudentId } from "@/lib/db/tasks";
 import { getStudySessionsByStudent } from "@/lib/db/sessions-db";
 
@@ -30,13 +28,9 @@ async function DashboardOverview() {
     getStudySessionsByStudent(studentId),
   ]);
 
-  const openTasks = tasks.filter(
-    (task) => task.status !== "completed",
-  ).length;
+  const openTasks = tasks.filter((task) => task.status !== "completed").length;
 
-  const completedTasks = tasks.filter(
-    (task) => task.status === "completed",
-  ).length;
+  const completedTasks = tasks.filter((task) => task.status === "completed").length;
 
   const overviewStats: OverviewStat[] = [
     {
@@ -65,13 +59,7 @@ export default function DashboardPage() {
       <div className="flex flex-col gap-6">
         <DashboardHeader />
 
-        <Suspense
-          fallback={
-            <p className="text-sm text-slate-500">
-              Loading overview...
-            </p>
-          }
-        >
+        <Suspense fallback={<p className="text-sm text-slate-500">Loading overview...</p>}>
           <DashboardOverview />
         </Suspense>
       </div>

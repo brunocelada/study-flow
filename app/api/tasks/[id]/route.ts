@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { deleteTask, getTaskById, updateTask } from "@/lib/db/tasks";
 import { taskUpdateSchema } from "@/lib/validations/task";
+import { revalidatePath } from "next/cache";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -52,10 +53,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
   } catch (error) {
     console.error("Failed to fetch task:", error);
 
-    return NextResponse.json(
-      { error: "Unable to retrieve task." },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: "Unable to retrieve task." }, { status: 500 });
   }
 }
 
@@ -78,10 +76,7 @@ export async function PATCH(request: Request, { params }: RouteContext) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json(
-      { error: "Invalid request body." },
-      { status: 400 },
-    );
+    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
 
   const validation = taskUpdateSchema.safeParse(body);
@@ -89,8 +84,7 @@ export async function PATCH(request: Request, { params }: RouteContext) {
   if (!validation.success) {
     return NextResponse.json(
       {
-        error:
-          validation.error.issues[0]?.message ?? "Invalid task data.",
+        error: validation.error.issues[0]?.message ?? "Invalid task data.",
       },
       { status: 400 },
     );
@@ -102,15 +96,14 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     if (!task) {
       return NextResponse.json({ error: "Task not found." }, { status: 404 });
     }
-
+    revalidatePath("/tasks");
+    revalidatePath("/dashboard");
+    revalidatePath(`/tasks/${taskId}`);
     return NextResponse.json(task);
   } catch (error) {
     console.error("Failed to update task:", error);
 
-    return NextResponse.json(
-      { error: "Unable to update task." },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: "Unable to update task." }, { status: 500 });
   }
 }
 
@@ -134,14 +127,13 @@ export async function DELETE(_request: Request, { params }: RouteContext) {
     if (!deleted) {
       return NextResponse.json({ error: "Task not found." }, { status: 404 });
     }
-
+    revalidatePath("/tasks");
+    revalidatePath("/dashboard");
+    revalidatePath(`/tasks/${taskId}`);
     return NextResponse.json({ message: "Task deleted successfully." });
   } catch (error) {
     console.error("Failed to delete task:", error);
 
-    return NextResponse.json(
-      { error: "Unable to delete task." },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: "Unable to delete task." }, { status: 500 });
   }
 }

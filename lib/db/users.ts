@@ -43,9 +43,7 @@ export async function getUserByEmail(email: string): Promise<User | null> {
   return rows[0] ?? null;
 }
 
-export async function getUserForAuthentication(
-  email: string,
-): Promise<AuthUser | null> {
+export async function getUserForAuthentication(email: string): Promise<AuthUser | null> {
   const rows = (await sql`
     SELECT id, email, password_hash
     FROM users
@@ -66,10 +64,7 @@ export async function getUserForAuthentication(
   };
 }
 
-export async function createUserWithPassword(
-  email: string,
-  password: string,
-): Promise<User> {
+export async function createUserWithPassword(email: string, password: string): Promise<User> {
   const id = randomUUID();
   const passwordHash = await hash(password, 12);
 

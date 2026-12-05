@@ -76,8 +76,8 @@ export async function getTaskById(id: number, studentId: string): Promise<Task |
       status
     FROM academic_tasks
     WHERE id = ${id}
-  AND student_id = ${studentId}
-LIMIT 1
+    AND student_id = ${studentId}
+    LIMIT 1
   `) as TaskRow[];
 
   return rows[0] ? mapTask(rows[0]) : null;

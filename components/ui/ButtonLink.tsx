@@ -10,7 +10,7 @@ type ButtonLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
 const variants = {
   primary: "bg-primary text-white hover:bg-primary-hover",
   secondary: "border border-border bg-surface text-foreground hover:bg-surface-secondary",
-  danger: "bg-error text-white hover:bg-red-700",
+  danger: "bg-error text-white hover:bg-red-900",
   ghost: "text-muted hover:bg-surface-secondary",
 };
 

@@ -18,9 +18,7 @@ interface EditStudySessionPageProps {
   params: Promise<{ id: string }>;
 }
 
-export default function EditStudySessionPage({
-  params,
-}: EditStudySessionPageProps) {
+export default function EditStudySessionPage({ params }: EditStudySessionPageProps) {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
       <div className="mb-6">
@@ -31,9 +29,7 @@ export default function EditStudySessionPage({
         >
           ← Back to Study Sessions
         </Link>
-        <h1 className="text-2xl font-semibold text-foreground mt-2">
-          Update Study Session
-        </h1>
+        <h1 className="text-2xl font-semibold text-foreground mt-2">Update Study Session</h1>
       </div>
 
       <Suspense fallback={<p className="text-sm text-muted">Loading session...</p>}>

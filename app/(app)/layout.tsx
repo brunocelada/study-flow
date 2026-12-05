@@ -18,11 +18,7 @@ import { auth } from "@/auth";
 import DashboardNav from "@/components/dashboard/DashboardNav";
 import UserMenu from "@/components/layout/UserMenu";
 
-async function AuthenticatedShell({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+async function AuthenticatedShell({ children }: { children: React.ReactNode }) {
   await connection();
 
   const session = await auth();
@@ -46,11 +42,7 @@ async function AuthenticatedShell({
   );
 }
 
-export default function AppLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <Suspense fallback={<div className="p-4">Loading...</div>}>
       <AuthenticatedShell>{children}</AuthenticatedShell>

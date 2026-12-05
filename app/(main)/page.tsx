@@ -15,9 +15,7 @@ export default function Home() {
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-800 font-bold text-white">
               S
             </div>
-            <span className="text-xl font-semibold text-slate-900">
-              StudyFlow
-            </span>
+            <span className="text-xl font-semibold text-slate-900">StudyFlow</span>
           </Link>
 
           <div className="flex items-center gap-3">
@@ -50,8 +48,8 @@ export default function Home() {
             </h1>
 
             <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-              StudyFlow helps students manage tasks, deadlines, and study
-              sessions while keeping their academic progress easy to follow.
+              StudyFlow helps students manage tasks, deadlines, and study sessions while keeping
+              their academic progress easy to follow.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -73,32 +71,24 @@ export default function Home() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="text-lg font-semibold text-slate-900">
-                Manage tasks
-              </h2>
+              <h2 className="text-lg font-semibold text-slate-900">Manage tasks</h2>
               <p className="mt-2 text-sm leading-6 text-slate-600">
-                Create academic tasks, track deadlines, priorities, and
-                completion status.
+                Create academic tasks, track deadlines, priorities, and completion status.
               </p>
             </article>
 
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="text-lg font-semibold text-slate-900">
-                Plan study sessions
-              </h2>
+              <h2 className="text-lg font-semibold text-slate-900">Plan study sessions</h2>
               <p className="mt-2 text-sm leading-6 text-slate-600">
-                Schedule focused study blocks and keep your study time
-                organized.
+                Schedule focused study blocks and keep your study time organized.
               </p>
             </article>
 
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:col-span-2">
-              <h2 className="text-lg font-semibold text-slate-900">
-                Track your progress
-              </h2>
+              <h2 className="text-lg font-semibold text-slate-900">Track your progress</h2>
               <p className="mt-2 text-sm leading-6 text-slate-600">
-                Use the dashboard to see your open tasks, completed work, and
-                study activity at a glance.
+                Use the dashboard to see your open tasks, completed work, and study activity at a
+                glance.
               </p>
             </article>
           </div>

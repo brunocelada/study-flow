@@ -10,9 +10,9 @@
  * - Redirect the user to the session list or newly created session after successful submission.
  */
 
-import Link from 'next/link';
-import { NewSessionFormLoader } from '@/components/study-sessions/NewSessionFormLoader';
-import { Suspense } from 'react';
+import Link from "next/link";
+import { NewSessionFormLoader } from "@/components/study-sessions/NewSessionFormLoader";
+import { Suspense } from "react";
 
 export default function NewStudySessionPage() {
   return (

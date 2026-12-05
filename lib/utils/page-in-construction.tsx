@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from "next/link";
 
 export default function NewStudySessionPage() {
   return (
@@ -22,7 +22,8 @@ export default function NewStudySessionPage() {
         </h1>
 
         <p className="text-sm text-muted mt-2 mb-6">
-          The form to schedule and link new study sessions to your academic tasks is currently in development.
+          The form to schedule and link new study sessions to your academic tasks is currently in
+          development.
         </p>
 
         <Link

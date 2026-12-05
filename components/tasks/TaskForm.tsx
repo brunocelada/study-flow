@@ -27,6 +27,8 @@ interface TaskFormValues {
   status: TaskStatus;
 }
 
+type TaskFormErrors = Partial<Record<keyof TaskFormValues, string>>;
+
 export default function TaskForm({ mode, task }: TaskFormProps) {
   const router = useRouter();
 
@@ -44,6 +46,7 @@ export default function TaskForm({ mode, task }: TaskFormProps) {
 
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<TaskFormErrors>({});
 
   // UPDATE FORM VALUES
   function updateField<K extends keyof TaskFormValues>(field: K, value: TaskFormValues[K]) {
@@ -51,6 +54,14 @@ export default function TaskForm({ mode, task }: TaskFormProps) {
       ...current,
       [field]: value,
     }));
+
+    setFieldErrors((current) => {
+      const updated = { ...current };
+      delete updated[field];
+      return updated;
+    });
+
+    setError("");
   }
 
   // SUBMIT FORM
@@ -58,9 +69,23 @@ export default function TaskForm({ mode, task }: TaskFormProps) {
     event.preventDefault();
     setError("");
 
+    const errors: TaskFormErrors = {};
+
     if (!values.title.trim()) {
-      setError("A title is required.");
-      return;
+      errors.title = "A title is required.";
+    } else if (values.title.trim().length > 150) {
+      errors.title = "Title cannot exceed 150 characters.";
+    }
+
+    const duration =
+      values.estimatedDuration.trim() === "" ? null : Number(values.estimatedDuration);
+
+    if (
+      duration !== null &&
+      (!Number.isInteger(duration) || duration <= 0 || duration > 2147483647)
+    ) {
+      errors.estimatedDuration =
+        "Estimated duration must be a positive whole number within the supported range.";
     }
 
     if (isEditing && !task) {
@@ -68,11 +93,10 @@ export default function TaskForm({ mode, task }: TaskFormProps) {
       return;
     }
 
-    const duration =
-      values.estimatedDuration.trim() === "" ? null : Number(values.estimatedDuration);
+    setFieldErrors(errors);
 
-    if (duration !== null && (!Number.isInteger(duration) || duration <= 0)) {
-      setError("Estimated duration must be a positive number of minutes.");
+    if (Object.keys(errors).length > 0) {
+      setError("Please correct the highlighted fields.");
       return;
     }
 
@@ -99,6 +123,15 @@ export default function TaskForm({ mode, task }: TaskFormProps) {
         body: JSON.stringify(payload),
       });
 
+      if (response.status === 401) {
+        router.replace("/login");
+        return;
+      }
+
+      if (response.status === 404) {
+        throw new Error("This task no longer exists or is unavailable.");
+      }
+
       const result: unknown = await response.json().catch(() => null);
 
       if (!response.ok) {
@@ -114,6 +147,7 @@ export default function TaskForm({ mode, task }: TaskFormProps) {
       }
 
       router.push("/tasks");
+      router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to save task.");
     } finally {
@@ -125,12 +159,14 @@ export default function TaskForm({ mode, task }: TaskFormProps) {
 
   return (
     <Card padding="lg">
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-6" noValidate>
         {/* ERROR MESSAGE */}
         {error && (
           <p
             role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-600"
+            aria-live="assertive"
+            aria-atomic="true"
+            className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800"
           >
             {error}
           </p>
@@ -139,7 +175,7 @@ export default function TaskForm({ mode, task }: TaskFormProps) {
         {/* TITLE */}
         <div>
           <label htmlFor="title" className={labelClass}>
-            Title <span className="text-red-600">*</span>
+            Title <span className="text-red-800">*</span>
           </label>
 
           <Input
@@ -151,7 +187,15 @@ export default function TaskForm({ mode, task }: TaskFormProps) {
             placeholder="e.g. Complete Chemistry Assignment"
             maxLength={150}
             required
+            aria-invalid={Boolean(fieldErrors.title)}
+            aria-describedby={fieldErrors.title ? "title-error" : undefined}
           />
+
+          {fieldErrors.title && (
+            <p id="title-error" className="mt-1 text-sm text-red-800">
+              {fieldErrors.title}
+            </p>
+          )}
         </div>
 
         {/* COURSE */}
@@ -212,11 +256,20 @@ export default function TaskForm({ mode, task }: TaskFormProps) {
               name="estimatedDuration"
               type="number"
               min="1"
+              max={2147483647}
               step="1"
               value={values.estimatedDuration}
               onChange={(event) => updateField("estimatedDuration", event.target.value)}
               placeholder="e.g. 60"
+              aria-invalid={Boolean(fieldErrors.estimatedDuration)}
+              aria-describedby={fieldErrors.estimatedDuration ? "duration-error" : undefined}
             />
+
+            {fieldErrors.estimatedDuration && (
+              <p id="duration-error" className="mt-1 text-sm text-red-800">
+                {fieldErrors.estimatedDuration}
+              </p>
+            )}
           </div>
         </div>
 

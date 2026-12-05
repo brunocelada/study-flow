@@ -25,8 +25,7 @@ export default function DashboardNav() {
 
           <nav aria-label="Main Navigation" className="space-y-1">
             {navItems.map((item) => {
-              const isActive =
-                pathname === item.href || pathname.startsWith(`${item.href}/`);
+              const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
 
               return (
                 <Link
@@ -58,8 +57,7 @@ export default function DashboardNav() {
 
         <nav aria-label="Mobile navigation" className="flex items-center gap-2">
           {navItems.map((item) => {
-            const isActive =
-              pathname === item.href || pathname.startsWith(`${item.href}/`);
+            const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
 
             return (
               <Link

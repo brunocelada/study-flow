@@ -13,10 +13,7 @@ interface StudySessionDetailsProps {
   student_id: string;
 }
 
-export async function StudySessionDetails({
-  session_id,
-  student_id,
-}: StudySessionDetailsProps) {
+export async function StudySessionDetails({ session_id, student_id }: StudySessionDetailsProps) {
   await connection();
   let session: StudySession | null = null;
 
@@ -24,9 +21,7 @@ export async function StudySessionDetails({
     session = await getStudySessionById(session_id, student_id);
   } catch (error) {
     console.error("Failed to retrieve study session", error);
-    throw new Error(
-      "Study session not available at this time. Please try again later.",
-    );
+    throw new Error("Study session not available at this time. Please try again later.");
   }
 
   if (!session || session.student_id !== student_id) {
@@ -38,9 +33,7 @@ export async function StudySessionDetails({
       {/* Header: Title & Status Badge */}
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-6">
         <div className="space-y-1">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted">
-            Study Session
-          </p>
+          <p className="text-xs font-medium uppercase tracking-wider text-muted">Study Session</p>
           <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             {session.title}
           </h1>
@@ -54,23 +47,16 @@ export async function StudySessionDetails({
       </header>
 
       {/* Schedule Metadata Grid */}
-      <section
-        aria-label="Session schedule"
-        className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2"
-      >
+      <section aria-label="Session schedule" className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="rounded-lg border border-border/70 bg-surface-secondary/50 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-            Date
-          </p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Date</p>
           <p className="mt-1 text-sm font-medium text-foreground">
             {formatSessionDate(session.start_time)}
           </p>
         </div>
 
         <div className="rounded-lg border border-border/70 bg-surface-secondary/50 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-            Time Window
-          </p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Time Window</p>
           <p className="mt-1 text-sm font-medium text-foreground">
             {formatSessionTimeRange(session.start_time, session.end_time)}
           </p>
@@ -91,9 +77,7 @@ export async function StudySessionDetails({
               {session.notes}
             </p>
           ) : (
-            <p className="text-sm italic text-muted">
-              No notes added for this session.
-            </p>
+            <p className="text-sm italic text-muted">No notes added for this session.</p>
           )}
         </div>
       </section>

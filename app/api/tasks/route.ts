@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { createTask, getTasksByStudentId } from "@/lib/db/tasks";
 import { taskInputSchema } from "@/lib/validations/task";
+import { revalidatePath } from "next/cache";
 
 export async function GET() {
   const session = await auth();
@@ -19,10 +20,7 @@ export async function GET() {
   } catch (error) {
     console.error("Failed to fetch tasks:", error);
 
-    return NextResponse.json(
-      { error: "Unable to retrieve tasks." },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: "Unable to retrieve tasks." }, { status: 500 });
   }
 }
 
@@ -39,10 +37,7 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json(
-      { error: "Invalid request body." },
-      { status: 400 },
-    );
+    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
 
   const validation = taskInputSchema.safeParse(body);
@@ -50,8 +45,7 @@ export async function POST(request: Request) {
   if (!validation.success) {
     return NextResponse.json(
       {
-        error:
-          validation.error.issues[0]?.message ?? "Invalid task data.",
+        error: validation.error.issues[0]?.message ?? "Invalid task data.",
       },
       { status: 400 },
     );
@@ -59,14 +53,12 @@ export async function POST(request: Request) {
 
   try {
     const task = await createTask(validation.data, studentId);
-
+    revalidatePath("/tasks");
+    revalidatePath("/dashboard");
     return NextResponse.json(task, { status: 201 });
   } catch (error) {
     console.error("Failed to create task:", error);
 
-    return NextResponse.json(
-      { error: "Unable to create task." },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: "Unable to create task." }, { status: 500 });
   }
 }

@@ -12,12 +12,12 @@
  *   their personalized study sessions from the database.
  */
 
-import Link from 'next/link';
-import { Suspense } from 'react';
-import { redirect } from 'next/navigation';
-import { connection } from 'next/server';
-import { auth } from '@/auth';
-import { StudySessionList } from '@/components/study-sessions/SessionList';
+import Link from "next/link";
+import { Suspense } from "react";
+import { redirect } from "next/navigation";
+import { connection } from "next/server";
+import { auth } from "@/auth";
+import { StudySessionList } from "@/components/study-sessions/SessionList";
 
 async function AuthenticatedSessionList() {
   await connection();
@@ -25,7 +25,7 @@ async function AuthenticatedSessionList() {
   const student_id = session?.user?.id;
 
   if (!student_id) {
-    redirect('/login');
+    redirect("/login");
   }
 
   return <StudySessionList student_id={student_id} />;
@@ -36,9 +36,7 @@ export default function StudySessionsPage() {
     <main className="page-container py-8">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-semibold text-foreground">
-            Study Sessions
-          </h1>
+          <h1 className="text-2xl font-semibold text-foreground">Study Sessions</h1>
           <p className="text-sm text-muted mt-1">
             Plan, track, and review your focused study blocks.
           </p>

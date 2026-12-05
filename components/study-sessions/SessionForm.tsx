@@ -21,12 +21,10 @@ const initialState: StudySessionActionState = { message: null, errors: {} };
 
 export default function SessionForm({ session, tasks = [] }: SessionFormProps) {
   const [tzOffset] = useState(() =>
-    typeof window !== "undefined" ? new Date().getTimezoneOffset() : 0
+    typeof window !== "undefined" ? new Date().getTimezoneOffset() : 0,
   );
 
-  const actionToUse = session
-    ? updateStudySession.bind(null, session.id)
-    : createStudySession;
+  const actionToUse = session ? updateStudySession.bind(null, session.id) : createStudySession;
 
   const [state, formAction, isPending] = useActionState(actionToUse, initialState);
 
@@ -169,9 +167,7 @@ export default function SessionForm({ session, tasks = [] }: SessionFormProps) {
 
       {/* Form-level Error Banner */}
       <div aria-live="polite">
-        {state.message && (
-          <p className={formStyles.bannerError}>{state.message}</p>
-        )}
+        {state.message && <p className={formStyles.bannerError}>{state.message}</p>}
       </div>
 
       {/* Action Buttons */}
@@ -184,16 +180,8 @@ export default function SessionForm({ session, tasks = [] }: SessionFormProps) {
           Cancel
         </Link>
 
-        <button
-          type="submit"
-          disabled={isPending}
-          className={formStyles.primaryButton}
-        >
-          {isPending
-            ? "Saving..."
-            : session
-              ? "Update Session"
-              : "Create Session"}
+        <button type="submit" disabled={isPending} className={formStyles.primaryButton}>
+          {isPending ? "Saving..." : session ? "Update Session" : "Create Session"}
         </button>
       </div>
 
